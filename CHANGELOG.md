@@ -2,6 +2,17 @@
 
 User-facing changes per release. The release workflow publishes the section of the tagged version as the GitHub release notes and fails if it is missing.
 
+## v2.4.5 - 2026-12-15
+
+### Security
+- **Built with Go 1.26.12.** With Go 1.26.10, govulncheck found six Go standard library advisories reachable from the tracker's code. Among them: crafted `Content-Type` or `Content-Disposition` headers could cause excessive memory allocations when the server parses form or multipart requests (GO-2026-7037, GO-2026-7039), and an HTTP/1 server could crash from a header race when a request body exceeds its size limit (GO-2026-6859). With 1.26.12 govulncheck reports no vulnerabilities.
+- `golang.org/x/net` updated to v0.64.0 and `golang.org/x/crypto` to v0.60.0 (GO-2026-7051, GO-2026-7052).
+- **React Router updated to 8.5.1** (was 8.3.0). Fixes seven advisories, three of them high, among them a ReDoS in route matching (GHSA-x8j4-g9rr-8j87). Most of them concern server-side rendering or React Router's framework mode; the tracker only uses client-side routing in the browser.
+- The frontend build tools use `cross-spawn` 7.1.2, `minimatch` 11.0.10 and `zod` 4.6.7. They only run during development and the release build and are not part of the shipped app.
+
+### Upgrade
+- No database migration and no configuration change.
+
 ## v2.4.4 - 2026-11-10
 
 ### Security
