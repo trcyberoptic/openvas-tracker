@@ -2,10 +2,11 @@
 
 User-facing changes per release. The release workflow publishes the section of the tagged version as the GitHub release notes and fails if it is missing.
 
-## Unreleased
+## v2.4.6 - 2026-12-21
 
 ### Security
 - **The .deb package installs its files as root.** Up to v2.4.5 the package was built without `--root-owner-group`, so the binary `/usr/local/bin/openvas-tracker`, the systemd unit `/lib/systemd/system/openvas-tracker.service` and `/usr/share/openvas-tracker/` belonged to uid 1001, the build user. On most Debian systems uid 1001 is the second human account, and that account could replace the binary or the unit and so gain root. Installing this release fixes the files, and the package now also resets `/usr/share/openvas-tracker/` to root, because dpkg leaves the owner of an existing directory unchanged.
+- **Vite updated to 8.4.4** (was 8.3.5). Fixes GHSA-p4f5-76q4-ffq7 (critical): a Vite development server reachable over the network allowed remote code execution. This only affects `npm run dev` with the dev server exposed to the network; the released package contains no Vite and no dev server. Vite also builds the bundled web interface, which now comes from Rolldown 1.5.1 instead of 1.2.15.
 
 ### Upgrade
 - No database migration and no configuration change. To check an existing install before upgrading: `dpkg -L openvas-tracker | xargs stat -c '%u %n' | grep '^1001'`.
