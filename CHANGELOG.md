@@ -2,6 +2,14 @@
 
 User-facing changes per release. The release workflow publishes the section of the tagged version as the GitHub release notes and fails if it is missing.
 
+## Unreleased
+
+### Security
+- **The .deb package installs its files as root.** Up to v2.4.5 the package was built without `--root-owner-group`, so the binary `/usr/local/bin/openvas-tracker`, the systemd unit `/lib/systemd/system/openvas-tracker.service` and `/usr/share/openvas-tracker/` belonged to uid 1001, the build user. On most Debian systems uid 1001 is the second human account, and that account could replace the binary or the unit and so gain root. Installing this release fixes the files, and the package now also resets `/usr/share/openvas-tracker/` to root, because dpkg leaves the owner of an existing directory unchanged.
+
+### Upgrade
+- No database migration and no configuration change. To check an existing install before upgrading: `dpkg -L openvas-tracker | xargs stat -c '%u %n' | grep '^1001'`.
+
 ## v2.4.5 - 2026-12-15
 
 ### Security

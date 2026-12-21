@@ -84,6 +84,9 @@ jobs:
           useradd --system --shell /usr/sbin/nologin --home-dir /var/lib/openvas-tracker openvas-tracker 2>/dev/null || true
           chown -R openvas-tracker:openvas-tracker /var/lib/openvas-tracker
           chown -R openvas-tracker:openvas-tracker /etc/openvas-tracker
+          # Packages up to v2.4.5 were built without --root-owner-group; dpkg keeps
+          # the owner of directories that already exist, so repair them here.
+          chown -R root:root /usr/share/openvas-tracker
           if [ ! -f /etc/openvas-tracker/env ]; then
               cp /etc/openvas-tracker/env.example /etc/openvas-tracker/env
               chmod 0600 /etc/openvas-tracker/env
@@ -107,7 +110,9 @@ jobs:
           chmod 0755 "$PKG_DIR/DEBIAN/prerm"
 
           echo "/etc/openvas-tracker/env.example" > "$PKG_DIR/DEBIAN/conffiles"
-          dpkg-deb --build "$PKG_DIR"
+          # Without --root-owner-group the files belong to the runner's uid (1001),
+          # which is usually the second human account on the target host.
+          dpkg-deb --build --root-owner-group "$PKG_DIR"
 
       - name: Create GitHub Release
         env:
