@@ -2,6 +2,14 @@
 
 User-facing changes per release. The release workflow publishes the section of the tagged version as the GitHub release notes and fails if it is missing.
 
+## v2.4.7 - 2026-12-28
+
+### Security
+- **es-toolkit updated to 1.54.0** (was 1.45.1). Fixes GHSA-mc5p-3gj7-h877 / CVE-2026-144776 (high): code injection through a crafted template string passed to the `template` function. The tracker was not exposed: es-toolkit is only a dependency of the chart library Recharts, which does not use that function. The update closes the open Dependabot alert.
+
+### Upgrade
+- No database migration and no configuration change.
+
 ## v2.4.6 - 2026-12-21
 
 ### Security
